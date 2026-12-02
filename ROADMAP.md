@@ -69,6 +69,8 @@ Checked on 2026-12-02 by running `task gate` on `main` at fa7d43f: it ends green
 - One example template; none for the other nine shapes.
 - No release workflow; not on PyPI.
 - CI runs on Linux only.
+- The README Status section still reads "Fresh scaffold, version 0.1.0 (2026-10-12)" and
+  does not carry the public beta status line that `AGENTS.md` has.
 
 ## Done
 
@@ -81,6 +83,8 @@ Checked on 2026-12-02 by running `task gate` on `main` at fa7d43f: it ends green
   loads no submodule until a name is used (pull request #5).
 - 2026-10-25: SQL transpiled to DuckDB quotes every identifier DuckDB reserves (pull
   request #4).
+- 2026-10-25: identifier slot values that the dialect reserves are written quoted, in the
+  case the dialect gives the unquoted name (Snowflake's 92 keywords, DuckDB's 75).
 - 2026-10-23: a draft pull request runs its checks when marked ready (pull request #2).
 - 2026-10-20: CI skips docs-only changes, cancels superseded runs and skips drafts
   (pull request #2).
@@ -90,5 +94,3 @@ Checked on 2026-12-02 by running `task gate` on `main` at fa7d43f: it ends green
 - 2026-10-12: slot type `expressions`; per-dialect literal rendering documented and
   tested; `aggregation-gold` example on `group_by` and `measures`; warning that testing
   executes templates.
-- 2026-10-25: identifier slot values that the dialect reserves are written quoted, in the
-  case the dialect gives the unquoted name (Snowflake's 92 keywords, DuckDB's 75).
