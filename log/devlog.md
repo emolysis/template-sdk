@@ -2,6 +2,12 @@
 
 Newest entry first. Format: `standards/devlog.md` in emolysis/rules (private).
 
+## 2026-12-02 · docs: ROADMAP says what is true on 2026-12-02 (green)
+
+- Landed: `ROADMAP.md` assessment re-dated 2026-12-02 and rebuilt from what `task gate` and the repository show; Current focus item 3 reworded; Done gains the entries since 2026-10-12.
+- Numbers: 621 tests pass; 51 problem codes (42 validate, 9 test); 38 invalid, 8 failing and 7 valid fixtures; 108 Parquet fixtures match; 1 example; 25 public names; version 0.1.0.
+- Still open: no release workflow, tag or PyPI release in this repository; one example only; CI on Linux only; the Gaps list is unchanged.
+
 ## 2026-11-10 · docs: AGENTS.md says public beta (green)
 
 - Landed: `AGENTS.md` says Emolysis is in public beta for macOS (D31, 2026-11-08) in place of "nothing is released yet", and names "public beta" as the status label beside "not yet available". The README's status stays: this SDK is not on PyPI, and format v0 is a draft.

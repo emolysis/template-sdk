@@ -1,19 +1,33 @@
 # Roadmap
 
-## Honest assessment (2026-10-12)
+## Honest assessment (2026-12-02)
 
-- This is a fresh scaffold. Template format v0 is a first draft; no template outside this
-  repository has been written against it yet, so expect changes before v1.
+Checked on 2026-12-02 by running `task gate` on `main` at fa7d43f: it ends green.
+
+- Emolysis is in public beta. This repository is the public template format and its
+  tooling; the SDK is at version 0.1.0 and template format v0 is still a draft that may
+  change incompatibly before v1. No template outside this repository has been written
+  against it that this repository shows.
 - What works: the v0 spec (`docs/format.md`) and JSON Schemas; `validate` with 42
-  validation problem codes, each with a fixture that reports exactly that code; `render`
-  for all eleven slot types in SQL and Python, including `expressions` for select lists
-  and measures; `run_tests` on DuckDB, with SQLGlot transpilation for Databricks,
-  Snowflake and Fabric entries; the `emo-template` CLI (`validate`, `new`, `test`); one
-  example (`aggregation-gold` on DuckDB with slots `source_table`, `target_table`,
-  `group_by`, `measures`; two cases, three runs). The gate runs 336 tests, including
-  hypothesis fuzzing of the validator and of SQL rendering.
-- What does not exist yet: a PyPI release, a release workflow, examples for the other nine
-  shapes or for any production platform, CI on macOS or Windows.
+  validation problem codes (51 problem codes with the 9 test-stage ones), each with a
+  fixture directory (38 invalid, 8 failing) that reports exactly that code; `render` for
+  all eleven slot types in SQL and Python; `run_tests` on DuckDB, with SQLGlot
+  transpilation for Databricks, Snowflake and Fabric entries, and a `stop` callback that
+  ends a long run; the `emo-template` CLI (`validate`, `new`, `test`); one example
+  (`aggregation-gold-duckdb`, two cases, three runs, passing); 7 valid fixtures,
+  including Databricks, Snowflake, Fabric and Python entries.
+- Numbers: 621 tests pass (`task gate`); 108 Parquet fixtures match
+  `scripts/make_fixtures.py`; 25 public names in `emolysis_template_sdk.__all__`;
+  DuckDB's 75 reserved words match the installed DuckDB 1.5.6.
+- Identifier slot values the dialect reserves are written quoted, and SQL transpiled to
+  DuckDB quotes every identifier DuckDB reserves.
+- Release: `pyproject.toml` says version 0.1.0 and `task package` builds a wheel that
+  contains the schemas. This repository has no release workflow and no tag, and its
+  README says the package is not published to PyPI and is installed from source. Whether
+  it is on a registry: not verified.
+- CI: `ci.yml` runs on `ubuntu-latest` only. The latest run on `main` that checked is a
+  push of 2026-11-10 (success); later scheduled runs of 2026-11-15 and 2026-11-29 on the
+  same commit also succeeded.
 - Local tests prove logic on DuckDB only. Nothing here runs a template on Databricks,
   Snowflake or Fabric, and SQLGlot transpilation has known gaps (see Gaps).
 
@@ -23,7 +37,8 @@
    as examples, and fix the format where it gets in the way.
 2. Decide the open format questions below that block real templates: platform-only
    statements and Fabric warehouse templates.
-3. Publish 0.1.x to PyPI with a tag-driven release workflow.
+3. Add a tag-driven release workflow and publish 0.1.x (the README still says "not
+   published").
 
 ## Gaps
 
@@ -57,6 +72,18 @@
 
 ## Done
 
+- 2026-11-10: `AGENTS.md` says Emolysis is in public beta (pull request #8).
+- 2026-10-27: `run_tests(path, *, stop=None)`; a stopped run reports `stopped` per case
+  and `stopped: true` (pull request #7).
+- 2026-10-25: an `expressions` item whose written form does not parse in the template's
+  dialect is refused with `slot-value-invalid` (pull request #6).
+- 2026-10-25: `write_identifier` and `write_table` are public; importing the package
+  loads no submodule until a name is used (pull request #5).
+- 2026-10-25: SQL transpiled to DuckDB quotes every identifier DuckDB reserves (pull
+  request #4).
+- 2026-10-23: a draft pull request runs its checks when marked ready (pull request #2).
+- 2026-10-20: CI skips docs-only changes, cancels superseded runs and skips drafts
+  (pull request #2).
 - 2026-10-12: scaffold. Format v0 spec and schemas, validator, renderer, DuckDB test
   runner with SQLGlot transpilation, `emo-template` CLI, `aggregation-gold` DuckDB
   example, fixture generator, test suite with fuzzing, CI gate.
